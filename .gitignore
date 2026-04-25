@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# ML models & data
+ml/models/*.pt
+ml/models/*.bin
+ml/data/*.csv
+ml/data/*.pkl
+
+# Environment
+.env
+.env.local
+truthlens_env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Frontend
+node_modules/
+.next/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Secrets
+secrets.json
+*.pem
