@@ -1,0 +1,59 @@
+# PyTorch (General versions)
+torch
+torchvision
+torchaudio
+
+# Data Science
+numpy
+pandas
+scikit-learn
+scipy
+tqdm
+
+# Transformers & ML
+transformers
+datasets
+huggingface_hub
+tokenizers
+safetensors
+shap
+langdetect
+
+# Backend (FastAPI)
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+python-dotenv
+motor
+pymongo
+
+# Utilities
+requests
+httpx
+pyyaml
+pytest
+aiohttp
+fsspec
+filelock
+certifi
+idna
+charset-normalizer
+sniffio
+anyio
+colorama
+packaging
+pyarrow
+multiprocess
+dill
+xxhash
+yarl
+multidict
+frozenlist
+aiosignal
+aiohappyeyeballs
+propcache
+regex
+setuptools
+wheel
+pip

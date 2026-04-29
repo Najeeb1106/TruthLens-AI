@@ -86,7 +86,7 @@ def prepare_dataset(csv_path: str, language: str, test_size=0.15, val_size=0.15)
     if not all(col in df.columns for col in required_cols):
         print(f"Warning: Expected columns {required_cols}, found {df.columns.tolist()}")
         # Try to auto-detect text column
-        text_col = next((c for c in df.columns if c in ["text", "content", "article", "claim"]), None)
+        text_col = next((c for c in df.columns if c in ["text", "content", "article", "claim", "statement"]), None)
         if text_col:
             df = df.rename(columns={text_col: "text"})
     
@@ -100,6 +100,19 @@ def prepare_dataset(csv_path: str, language: str, test_size=0.15, val_size=0.15)
     
     # Remove empty texts
     df = df[df["text"].str.len() > 10]
+    
+    # Optional: Balance dataset (Undersample majority class)
+    print(f"\nClass distribution (original):")
+    counts = df["label"].value_counts()
+    print(counts)
+    
+    if len(counts) > 1:
+        min_size = counts.min()
+        df_list = []
+        for label in counts.index:
+            df_list.append(df[df["label"] == label].sample(min_size, random_state=42))
+        df = pd.concat(df_list).sample(frac=1, random_state=42).reset_index(drop=True)
+        print(f"Balanced classes to {min_size} samples each.")
     
     # Check class balance
     print(f"\nClass distribution (before split):")

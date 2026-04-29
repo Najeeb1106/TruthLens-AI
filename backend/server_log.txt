@@ -1,0 +1,7 @@
+Loading tokenizers...
+Loading en model from ml/models\en_best.pt...
+Warning: Fine-tuned en model not found. Using base model (zero-shot).
+INFO:     127.0.0.1:65387 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+ 
